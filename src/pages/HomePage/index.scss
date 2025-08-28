@@ -1,0 +1,108 @@
+.home-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 40px 20px;
+
+  .home-header {
+    text-align: center;
+    margin-bottom: 60px;
+    color: white;
+
+    h1 {
+      color: white;
+      margin-bottom: 20px;
+      font-size: 3rem;
+      font-weight: 700;
+    }
+
+    p {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+  }
+
+  .home-content {
+    max-width: 1200px;
+    margin: 0 auto;
+
+    .feature-card {
+      height: 100%;
+      text-align: center;
+      transition: all 0.3s ease;
+      border: none;
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+
+      &:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 16px 48px rgba(0, 0, 0, 0.15);
+      }
+
+      .card-icon {
+        font-size: 3rem;
+        color: #667eea;
+        margin-bottom: 20px;
+      }
+
+      h4 {
+        margin-bottom: 16px;
+        color: #333;
+      }
+
+      p {
+        color: #666;
+        line-height: 1.6;
+      }
+    }
+
+    .quick-actions {
+      text-align: center;
+      margin-top: 60px;
+
+      .ant-btn {
+        height: 48px;
+        padding: 0 32px;
+        border-radius: 24px;
+        font-size: 16px;
+        font-weight: 500;
+      }
+    }
+  }
+}
+
+// 响应式设计
+@media (max-width: 768px) {
+  .home-page {
+    padding: 20px 16px;
+
+    .home-header {
+      margin-bottom: 40px;
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      p {
+        font-size: 1rem;
+      }
+    }
+
+    .home-content {
+      .quick-actions {
+        margin-top: 40px;
+
+        .ant-space {
+          flex-direction: column;
+          width: 100%;
+
+          .ant-btn {
+            width: 100%;
+            margin-bottom: 16px;
+          }
+        }
+      }
+    }
+  }
+}

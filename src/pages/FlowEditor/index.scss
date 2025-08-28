@@ -1,0 +1,199 @@
+.flow-editor {
+  height: 100vh;
+
+  .editor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    border-bottom: 1px solid #f0f0f0;
+    padding: 0 24px;
+    height: 64px;
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+
+      .back-btn {
+        color: #666;
+        border: none;
+        padding: 4px 8px;
+
+        &:hover {
+          color: #1890ff;
+          background: #f0f8ff;
+        }
+      }
+
+      .page-title {
+        margin: 0;
+        color: #333;
+      }
+    }
+
+    .header-right {
+      .ant-space {
+        .ant-btn {
+          border-radius: 6px;
+        }
+      }
+    }
+  }
+
+  .editor-sider {
+    background: #fafafa;
+    border-right: 1px solid #f0f0f0;
+
+    .sider-content {
+      padding: 16px;
+
+      .component-library {
+        .ant-typography {
+          margin-bottom: 16px;
+          color: #333;
+        }
+
+        .component-categories {
+          .category-card {
+            margin-bottom: 16px;
+            border-radius: 8px;
+            border: 1px solid #e8e8e8;
+
+            .ant-card-head {
+              min-height: 40px;
+              padding: 0 12px;
+
+              .ant-card-head-title {
+                font-size: 14px;
+                font-weight: 500;
+                color: #333;
+              }
+            }
+
+            .ant-card-body {
+              padding: 12px;
+
+              .ant-btn {
+                border-radius: 4px;
+                font-size: 12px;
+                height: 28px;
+                border: 1px solid #d9d9d9;
+
+                &:hover {
+                  border-color: #1890ff;
+                  color: #1890ff;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .editor-content {
+    background: #fff;
+
+    .canvas-container {
+      height: 100%;
+      padding: 24px;
+
+      .canvas-header {
+        margin-bottom: 24px;
+        text-align: center;
+
+        .ant-typography {
+          margin-bottom: 8px;
+          color: #333;
+        }
+
+        p {
+          color: #666;
+          margin: 0;
+        }
+      }
+
+      .canvas-area {
+        height: calc(100% - 100px);
+        border: 2px dashed #d9d9d9;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #fafafa;
+
+        .empty-canvas {
+          text-align: center;
+          color: #999;
+
+          .empty-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            color: #d9d9d9;
+          }
+
+          p {
+            margin: 0;
+            font-size: 16px;
+          }
+        }
+      }
+    }
+  }
+
+  .property-panel {
+    background: #fafafa;
+    border-left: 1px solid #f0f0f0;
+
+    .panel-content {
+      padding: 16px;
+
+      .ant-typography {
+        margin-bottom: 16px;
+        color: #333;
+      }
+
+      .property-content {
+        .no-selection {
+          color: #999;
+          text-align: center;
+          margin: 40px 0;
+        }
+      }
+    }
+  }
+}
+
+// 响应式设计
+@media (max-width: 1200px) {
+  .flow-editor {
+    .editor-sider,
+    .property-panel {
+      width: 240px !important;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .flow-editor {
+    .editor-header {
+      padding: 0 16px;
+      flex-direction: column;
+      height: auto;
+      padding: 16px;
+
+      .header-left,
+      .header-right {
+        width: 100%;
+        justify-content: center;
+        margin-bottom: 8px;
+      }
+    }
+
+    .editor-sider,
+    .property-panel {
+      width: 200px !important;
+    }
+  }
+}
