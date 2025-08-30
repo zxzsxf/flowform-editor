@@ -23,7 +23,7 @@ import * as components from '../materials/index'
 import { getComponentList } from './functions/get-component-list'
 
 import { SchemaEditorWidget } from './widgets/SchemaEditorWidget'
-// import { ActionsWidget } from './widgets/actions-widget'
+import { ActionsWidget } from './widgets/actions-widget'
 // import { YapiStructureWidget } from './widgets/yapi-structure-widget'
 // import './styles.scss'
 // import * as icons from './icons'
@@ -36,8 +36,8 @@ const CompositePanelItem: any = CompositePanel.Item
 const FFDesigner: React.FC<any> = function ({ engine }: any) {
   return (
     <Designer engine={engine}>
-      {/* <StudioPanel actions={<ActionsWidget engine={engine} />}> */}
-      <StudioPanel>
+      <StudioPanel actions={<ActionsWidget engine={engine} />}>
+      {/* <StudioPanel> */}
         <CompositePanel>
           <CompositePanelItem title="组件" icon="Component">
             {/* <FillterProvider> */}

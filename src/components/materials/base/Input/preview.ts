@@ -1,5 +1,5 @@
-// import { Input as FFInput } from 'flowform-component'
-import { Input as FFInput } from './Input'
+import { Input as FFInput } from 'flowform-component'
+// import { Input as FFInput } from './Input'
 import { createBehavior, createResource } from '@designable/core'
 import { DnFC } from '@designable/react'
 import { createFieldSchema } from '../../common/field'

@@ -26,6 +26,7 @@ module.exports = {
       '@utils': path.resolve(__dirname, 'src/utils'),
       '@assets': path.resolve(__dirname, 'src/assets'),
       '@designable': path.resolve(__dirname, 'src/lib/designable'),
+      '@api': path.resolve(__dirname, 'src/api'),
     },
     fallback: {
       'react/jsx-runtime': 'react/jsx-runtime.js',

@@ -35,7 +35,6 @@ export class flowformInfo {
   }
   lpmCode: string
   lpmJson?: string // 只在Preview模式下会使用
-
   constructor() {
     this.formCode = getQuery('formCode') || ''
     this.form = {

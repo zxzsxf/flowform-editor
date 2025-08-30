@@ -1,15 +1,6 @@
 import React from 'react'
 import { Form as FormType, ObjectField, IFormFeedback } from '@formily/core'
 import { useParentForm, FormProvider, JSXComponent } from '@formily/react'
-// import { FormLayout, IFormLayoutProps } from './form-layout/form-layout'
-
-// export interface FormProps extends IFormLayoutProps {
-//   form?: FormType
-//   component?: JSXComponent
-//   onAutoSubmit?: (values: any) => any
-//   onAutoSubmitFailed?: (feedbacks: IFormFeedback[]) => void
-//   previewTextPlaceholder?: React.ReactNode
-// }
 
 // 将renderContent移到组件外部，避免在渲染过程中创建函数
 const renderContent = (
