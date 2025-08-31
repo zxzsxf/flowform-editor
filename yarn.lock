@@ -4912,9 +4912,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"flowform-component@npm:1.1.3":
-  version: 1.1.3
-  resolution: "flowform-component@npm:1.1.3"
+"flowform-component@npm:1.1.4":
+  version: 1.1.4
+  resolution: "flowform-component@npm:1.1.4"
   dependencies:
     "@ant-design/icons": 4.8.0
     antd: 4.22.8
@@ -4931,7 +4931,7 @@ __metadata:
     "@formily/shared": 2.2.27
     react: ">=16.8.0"
     react-dom: ">=16.8.0"
-  checksum: 8f768b7552733763001ab9fa17b3bdbdceb9811b69f960b4ca525c555fcf682ae941f1692c942901fc5b3210739e064f8d809e94659433fa0f0334fe4a0d4711
+  checksum: c64435b1cd5b85a6f735d51f06f804f990fb8171b86f95d70f712d4371f503c8d2033b0bcdb845cb06185438bc72efd55a66695683a2b839dcc7dc753aff42e7
   languageName: node
   linkType: hard
 
@@ -4987,7 +4987,7 @@ __metadata:
     eslint-plugin-react: 7.34.0
     eslint-plugin-react-hooks: 4.6.0
     eslint-webpack-plugin: 3.1.1
-    flowform-component: 1.1.3
+    flowform-component: 1.1.4
     html-webpack-plugin: 5.5.3
     less: ^4.4.1
     less-loader: ^12.3.0

@@ -20,15 +20,15 @@ Input.Behavior = createBehavior(
     },
     designerLocales: InputLocales,
   },
-  {
-    name: 'Input.Textarea',
-    extends: ['Field'],
-    selector: node => node.props?.['x-component'] === 'Input.Textarea',
-    designerProps: {
-      propsSchema: createFieldSchema(schema.Textarea),
-    },
-    designerLocales: TextAreaLocales,
-  },
+  // {
+  //   name: 'Input.Textarea',
+  //   extends: ['Field'],
+  //   selector: node => node.props?.['x-component'] === 'Input.Textarea',
+  //   designerProps: {
+  //     propsSchema: createFieldSchema(schema.Textarea),
+  //   },
+  //   designerLocales: TextAreaLocales,
+  // },
 )
 
 Input.Resource = createResource(
@@ -47,19 +47,19 @@ Input.Resource = createResource(
       },
     ],
   },
-  {
-    icon: 'TextAreaSource',
-    title: '多行文本',
-    elements: [
-      {
-        componentName: 'Field',
-        props: {
-          type: 'string',
-          title: '多行文本',
-          'x-decorator': 'FormItem',
-          'x-component': 'Input.Textarea',
-        },
-      },
-    ],
-  },
+  // {
+  //   icon: 'TextAreaSource',
+  //   title: '多行文本',
+  //   elements: [
+  //     {
+  //       componentName: 'Field',
+  //       props: {
+  //         type: 'string',
+  //         title: '多行文本',
+  //         'x-decorator': 'FormItem',
+  //         'x-component': 'Input',
+  //       },
+  //     },
+  //   ],
+  // },
 )

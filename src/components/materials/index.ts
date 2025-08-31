@@ -1,4 +1,11 @@
-export * from './base/Input/preview'
+export * from './base/input/preview'
+export * from './base/input-number/preview'
+export * from './base/select/preview'
+export * from './base/radio-group/preview'
+export * from './base/date-picker/preview'
+export * from './base/checkbox/preview'
+export * from './base/checkbox-group/preview'
 export * from './common/field/preview'
 export * from './common/form/preview'
+
 // export { FormItem } from 'flowform-component'
