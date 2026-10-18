@@ -149,6 +149,7 @@ module.exports = {
         {
           from: path.resolve(__dirname, 'public'),
           to: '',
+          noErrorOnMissing: true,
           globOptions: {
             ignore: ['**/index.html'],
           },

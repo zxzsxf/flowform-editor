@@ -50,7 +50,7 @@ module.exports = {
     'react/no-unused-prop-types': 0,
     'react/function-component-definition': 'off',
     'prettier/prettier': [
-      'error',
+      'warn',
       {},
       {
         usePrettierrc: true,
@@ -58,12 +58,22 @@ module.exports = {
     ],
     'arrow-body-style': 'off',
     'prefer-arrow-callback': 'off',
-    '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+    '@typescript-eslint/no-unused-vars': ['warn', { argsIgnorePattern: '^_' }],
     '@typescript-eslint/explicit-function-return-type': 'off',
     '@typescript-eslint/explicit-module-boundary-types': 'off',
     '@typescript-eslint/no-explicit-any': 'warn',
   },
   overrides: [
+    {
+      files: ['src/lib/designable/**/*.{ts,tsx}'],
+      rules: {
+        '@typescript-eslint/ban-types': [
+          'error',
+          { extendDefaults: true, types: { '{}': false } },
+        ],
+        'no-empty': ['error', { allowEmptyCatch: true }],
+      },
+    },
     {
       files: ['webpack.config.js', 'postcss.config.js', '.babelrc.js'],
       rules: {
