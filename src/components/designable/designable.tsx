@@ -33,10 +33,10 @@ GlobalRegistry.setDesignerLanguage('zh-CN')
 
 const CompositePanelItem: any = CompositePanel.Item
 
-const FFDesigner: React.FC<any> = function ({ engine }: any) {
+const FFDesigner: React.FC<any> = function ({ engine, onSave, onReturn, saving, saved, error }: any) {
   return (
     <Designer engine={engine}>
-      <StudioPanel actions={<ActionsWidget engine={engine} />}>
+      <StudioPanel actions={<ActionsWidget engine={engine} onSave={onSave} onReturn={onReturn} saving={saving} saved={saved} error={error} />}>
       {/* <StudioPanel> */}
         <CompositePanel>
           <CompositePanelItem title="组件" icon="Component">
