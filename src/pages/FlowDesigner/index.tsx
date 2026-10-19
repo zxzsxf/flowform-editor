@@ -3,7 +3,7 @@ import { Spin } from 'antd'
 import { KeyCode, Shortcut, createDesigner } from '@designable/core'
 import { transformToSchema, transformToTreeNode } from '@designable/formily-transformer'
 import FFDesigner from '@/components/designable/designable'
-import { queryForm, saveForm, StoredForm } from '@/api'
+import { queryForm, saveForm, serviceError, StoredForm } from '@/api'
 import { getGlobalInfo } from '@/utils/get-global-info'
 
 const params = new URLSearchParams(window.location.search)
@@ -14,7 +14,11 @@ const isProjectMode = params.get('flowformMode') === 'project' || Boolean(return
 const safeReturnUrl = (): string | null => {
   try {
     const url = new URL(returnTo)
-    if (url.protocol !== 'http:' || !['localhost', '127.0.0.1'].includes(url.hostname)) return null
+    if (!['http:', 'https:'].includes(url.protocol)) return null
+    const allowedOrigin = process.env.FLOWFORM_RETURN_ORIGIN
+    if (process.env.NODE_ENV === 'development') {
+      if (!['localhost', '127.0.0.1'].includes(url.hostname)) return null
+    } else if (!allowedOrigin || url.origin !== new URL(allowedOrigin).origin) return null
     return url.toString()
   } catch {
     return null
@@ -60,7 +64,7 @@ const ProjectDesigner: React.FC = () => {
         setMetadata({ formCode: stored.formCode, title: stored.title, placement: stored.placement, path: stored.path })
         engine.setCurrentTree(transformToTreeNode({ schema: stored.schema }))
       }
-    }).catch((cause: any) => setError(cause.response?.data?.msg || '加载表单失败，请确认 CLI 服务已启动'))
+    }).catch((cause: any) => setError(serviceError(cause, '加载表单')))
       .finally(() => setLoading(false))
   }, [engine])
 
@@ -75,7 +79,7 @@ const ProjectDesigner: React.FC = () => {
       await saveForm({ ...metadata, schema })
       setSaved(true)
     } catch (cause: any) {
-      setError(cause.response?.data?.msg || '保存失败，请检查表单与 CLI 服务')
+      setError(serviceError(cause, '保存表单'))
     } finally {
       setSaving(false)
     }

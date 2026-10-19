@@ -87,3 +87,8 @@ src/
 ## 许可证
 
 ISC
+# 表单项目模式的环境配置
+
+项目模式根据编辑器 URL 中的 `returnTo` 选择保存和读取服务，不依赖构建环境：来源为 `http://localhost:3001/form-builder`（允许查询参数和末尾斜杠）时使用 Express 的 `/api/forms`；其他来源或缺少有效 `returnTo` 时使用 formflow CLI 的 `/api/forms`。CLI 默认地址为 `http://127.0.0.1:7066`，可用 `FORMFLOW_API_URL` 覆盖；Express 默认地址为 `http://127.0.0.1:1001`，可用 `EXPRESS_API_URL` 覆盖。两个地址都是构建时配置。
+
+生产环境单独部署编辑器，业务应用通过 `REACT_APP_FLOWFORM_EDITOR_URL` 跳转到 `/editor`。若需显示“返回业务页面”按钮，构建编辑器前将 `FLOWFORM_RETURN_ORIGIN` 设为业务应用的 origin。旧模式的 `/saveAll` 保存入口仍使用 CLI。修改构建变量后须重新构建。

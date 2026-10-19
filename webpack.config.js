@@ -4,6 +4,7 @@ const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const TerserPlugin = require('terser-webpack-plugin');
 const CopyPlugin = require('copy-webpack-plugin');
 const ESLintPlugin = require('eslint-webpack-plugin');
+const webpack = require('webpack');
 
 const isDevelopment = process.env.NODE_ENV !== 'production';
 
@@ -115,6 +116,11 @@ module.exports = {
     ],
   },
   plugins: [
+    new webpack.DefinePlugin({
+      'process.env.FLOWFORM_CLI_API_URL': JSON.stringify(process.env.FORMFLOW_API_URL || 'http://127.0.0.1:7066'),
+      'process.env.FLOWFORM_EXPRESS_API_URL': JSON.stringify(process.env.EXPRESS_API_URL || 'http://127.0.0.1:1001'),
+      'process.env.FLOWFORM_RETURN_ORIGIN': JSON.stringify(process.env.FLOWFORM_RETURN_ORIGIN || ''),
+    }),
     new HtmlWebpackPlugin({
       template: './public/index.html',
       filename: 'index.html',
