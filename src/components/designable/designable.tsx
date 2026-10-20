@@ -33,15 +33,34 @@ GlobalRegistry.setDesignerLanguage('zh-CN')
 
 const CompositePanelItem: any = CompositePanel.Item
 
-const FFDesigner: React.FC<any> = function ({ engine, onSave, onReturn, saving, saved, error }: any) {
+const FFDesigner: React.FC<any> = function ({
+  engine,
+  onSave,
+  onReturn,
+  saving,
+  saved,
+  error,
+  actions,
+  materials = components,
+  resourceGroups = getComponentList(),
+}: any) {
   return (
     <Designer engine={engine}>
-      <StudioPanel actions={<ActionsWidget engine={engine} onSave={onSave} onReturn={onReturn} saving={saving} saved={saved} error={error} />}>
+      <StudioPanel actions={actions === undefined ? (
+        <ActionsWidget
+          engine={engine}
+          onSave={onSave}
+          onReturn={onReturn}
+          saving={saving}
+          saved={saved}
+          error={error}
+        />
+      ) : actions}>
       {/* <StudioPanel> */}
         <CompositePanel>
           <CompositePanelItem title="组件" icon="Component">
             {/* <FillterProvider> */}
-            {getComponentList().map(item => (
+            {resourceGroups.map((item: ReturnType<typeof getComponentList>[number]) => (
               <ResourceWidget key={item.title} title={item.title} sources={item.sources} />
             ))}
             {/* </FillterProvider> */}
@@ -62,7 +81,7 @@ const FFDesigner: React.FC<any> = function ({ engine, onSave, onReturn, saving, 
             <ViewportPanel style={{ height: '100%' }}>
               <ViewPanel type="DESIGNABLE">
                 {() => {
-                  return <ComponentTreeWidget components={components} className="efx" />
+                  return <ComponentTreeWidget components={materials} className="efx" />
                 }}
               </ViewPanel>
               <ViewPanel type="JSONTREE" scrollable={false}>

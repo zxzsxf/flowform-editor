@@ -5,11 +5,13 @@ import { transformToSchema, transformToTreeNode } from '@designable/formily-tran
 import FFDesigner from '@/components/designable/designable'
 import { queryForm, saveForm, serviceError, StoredForm } from '@/api'
 import { getGlobalInfo } from '@/utils/get-global-info'
+import { ManageDesigner } from './ManageDesigner'
+import { designerMode } from '@/manage/mode'
 
 const params = new URLSearchParams(window.location.search)
 const formCode = params.get('formCode') || ''
 const returnTo = params.get('returnTo') || ''
-const isProjectMode = params.get('flowformMode') === 'project' || Boolean(returnTo && formCode)
+const mode = designerMode(params)
 
 const safeReturnUrl = (): string | null => {
   try {
@@ -102,6 +104,9 @@ const ProjectDesigner: React.FC = () => {
   )
 }
 
-const FlowDesigner: React.FC = () => isProjectMode ? <ProjectDesigner /> : <LegacyDesigner />
+const FlowDesigner: React.FC = () => {
+  if (mode === 'manage') return <ManageDesigner />
+  return mode === 'project' ? <ProjectDesigner /> : <LegacyDesigner />
+}
 
 export default FlowDesigner
